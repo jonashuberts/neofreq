@@ -387,7 +387,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="mt-3.5 flex justify-center select-none">
           <button
             type="button"
-            onClick={() => window.location.reload()}
+            onClick={async () => {
+              if ('serviceWorker' in navigator) {
+                try {
+                  const reg = await navigator.serviceWorker.getRegistration();
+                  if (reg) {
+                    await Promise.race([
+                      reg.update(),
+                      new Promise((resolve) => setTimeout(resolve, 1500)),
+                    ]);
+                  }
+                } catch {
+                  // Ignore update check failures and proceed with reload
+                }
+              }
+              window.location.reload();
+            }}
             title={language === 'de' ? 'Tippen zum Neuladen der PWA' : 'Tap to reload PWA'}
             className="flex items-center space-x-1 px-2.5 py-1 rounded-lg text-[10px] text-tr-gray/50 hover:text-white hover:bg-white/[0.06] font-mono transition-colors active:scale-95 cursor-pointer"
           >
