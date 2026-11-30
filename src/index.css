@@ -80,7 +80,35 @@ html, body {
   scrollbar-width: none;
 }
 
-/* Responsive bottom dock padding: sits cleanly right above the iOS home indicator without dead space */
+/* Responsive bottom dock padding: clears both the iOS home indicator and iPhone rounded screen corners */
 .safe-bottom-dock {
-  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) - 20px), 12px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ios-sheet {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.32, 0.72, 0, 1) both;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+}
+
+@media (min-width: 640px) {
+  .ios-sheet {
+    padding-bottom: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-sheet {
+    animation: none;
+  }
 }

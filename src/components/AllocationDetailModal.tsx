@@ -33,9 +33,13 @@ export const AllocationDetailModal: React.FC<AllocationDetailModalProps> = ({
   const cryptoPct = total > 0 ? (cryptoTotal / total) * 100 : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-[#121316] border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/80 z-10 max-h-[calc(100%-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-24px)] flex flex-col my-auto">
+      <div className="relative w-full sm:max-w-md bg-[#121316] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl px-4 pt-2.5 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[85vh] flex flex-col ios-sheet">
+        {/* Native iOS Sheet Grabber */}
+        <div className="sm:hidden flex justify-center pb-2 shrink-0">
+          <div className="w-9 h-1 rounded-full bg-white/20" />
+        </div>
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
           <div className="flex items-center space-x-2.5">

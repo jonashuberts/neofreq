@@ -138,12 +138,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-[#121316] border border-white/15 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/80 z-10 max-h-[calc(100%-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-24px)] overflow-y-auto no-scrollbar my-auto">
+      <div className="relative w-full sm:max-w-md bg-[#121316] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl px-4 pt-2.5 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[88vh] flex flex-col ios-sheet">
+        {/* Native iOS Sheet Grabber */}
+        <div className="sm:hidden flex justify-center pb-2 shrink-0">
+          <div className="w-9 h-1 rounded-full bg-white/20" />
+        </div>
         {/* Header: Unified Clean Layout */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+        <div className="flex items-center justify-between pb-2.5 border-b border-white/10 shrink-0">
           <div>
             <span className="text-[11px] text-tr-gray font-normal block mb-0.5">
               {t.settings.title}
@@ -157,6 +161,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        <div className="overflow-y-auto no-scrollbar flex-1 min-h-0">
 
         {/* Unified Card: Language & Operating Mode */}
         <div className="mt-3 p-3.5 rounded-2xl tr-card space-y-3">
@@ -409,6 +415,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <RefreshCw className="w-2.5 h-2.5 opacity-60" />
             <span>NeoFreq v{__APP_VERSION__} · Build {formattedBuildTime}</span>
           </button>
+        </div>
         </div>
       </div>
     </div>

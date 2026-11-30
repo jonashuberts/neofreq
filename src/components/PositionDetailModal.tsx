@@ -29,12 +29,17 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
   const baseCurrency = trade.base_currency || trade.pair.split('/')[0];
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-[#121316] border border-white/15 rounded-2xl p-3.5 sm:p-4.5 shadow-2xl shadow-black/80 z-10 max-h-[calc(100%-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-24px)] overflow-y-auto no-scrollbar my-auto">
-        {/* Header: Unified Clean Layout */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+      <div className="relative w-full sm:max-w-md bg-[#121316] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl px-4 pt-2.5 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[88vh] flex flex-col ios-sheet">
+        {/* Native iOS Sheet Grabber */}
+        <div className="sm:hidden flex justify-center pb-2 shrink-0">
+          <div className="w-9 h-1 rounded-full bg-white/20" />
+        </div>
+
+        {/* Header: Pinned Clean Layout */}
+        <div className="flex items-center justify-between pb-2.5 border-b border-white/10 shrink-0">
           <div>
             <span className="text-[11px] text-tr-gray font-normal block mb-0.5">
               {isClosed ? t.positions.tradeDetails : t.positions.positionDetails} #{trade.trade_id}
@@ -57,8 +62,10 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
           </button>
         </div>
 
+        {/* Scrollable Sheet Body */}
+        <div className="overflow-y-auto no-scrollbar flex-1 min-h-0">
         {/* Hero PnL Highlight Card - Flat Neobroker Style */}
-        <div className="mt-2.5 p-3 sm:p-3.5 rounded-xl tr-card flex items-center justify-between">
+        <div className="mt-2.5 p-3 rounded-xl tr-card flex items-center justify-between">
           <div>
             <div className="text-xs text-tr-gray font-normal">
               {isClosed ? t.positions.exitValue : t.hero.totalValue}
@@ -155,8 +162,8 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
         </div>
 
         {/* Strategy & Bot Execution Group Card */}
-        <div className="tr-card p-3 rounded-xl space-y-2 my-2.5 text-xs">
-          <div className="text-[11px] font-semibold text-white/70 uppercase tracking-wider mb-1">
+        <div className="tr-card p-3 rounded-xl space-y-1 my-2.5 text-xs">
+          <div className="text-[10px] font-semibold text-white/60 uppercase tracking-wider mb-1">
             {language === 'de' ? 'Bot- & Handelsdaten' : 'Bot & Execution Details'}
           </div>
 
@@ -210,18 +217,18 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
 
         {/* Executed Orders */}
         {trade.orders && trade.orders.length > 0 && (
-          <div className="pt-3 border-t border-white/[0.08]">
-            <span className="text-[11px] text-tr-gray font-normal block mb-2">
+          <div className="pt-2.5 border-t border-white/[0.08]">
+            <span className="text-[11px] text-tr-gray font-normal block mb-1.5">
               {t.positions.executedOrders}
             </span>
             <div className="space-y-1.5">
               {trade.orders.map((order, idx) => (
                 <div
                   key={order.order_id || idx}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs font-mono"
+                  className="flex items-center justify-between p-2 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs font-mono"
                 >
                   <div className="flex items-center space-x-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-tr-green" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-tr-green shrink-0" />
                     <div>
                       <span className="uppercase text-white font-medium">{order.ft_order_side} {order.order_type}</span>
                       <div className="text-[10px] text-tr-gray">{order.amount} @ {formatCurrency(order.safe_price)}</div>
@@ -236,6 +243,7 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
