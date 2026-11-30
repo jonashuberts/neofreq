@@ -1,7 +1,8 @@
 import React from 'react';
-import { X, PieChart } from 'lucide-react';
+import { PieChart } from 'lucide-react';
 import { FreqtradeBalance } from '../types/freqtrade';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NativeSheet } from './NativeSheet';
 
 interface AllocationDetailModalProps {
   isOpen: boolean;
@@ -33,33 +34,23 @@ export const AllocationDetailModal: React.FC<AllocationDetailModalProps> = ({
   const cryptoPct = total > 0 ? (cryptoTotal / total) * 100 : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
-      <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md bg-[#121316] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl px-4 pt-2.5 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[85vh] flex flex-col ios-sheet">
-        {/* Native iOS Sheet Grabber */}
-        <div className="sm:hidden flex justify-center pb-2 shrink-0">
-          <div className="w-9 h-1 rounded-full bg-white/20" />
-        </div>
-        {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/10 shrink-0">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
-              <PieChart className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <span className="text-[11px] text-tr-gray font-normal block">
-                {t.hero.totalValue}: {formatCurrency(total)}
-              </span>
-              <h3 className="text-base font-medium text-white">{t.allocation.title}</h3>
-            </div>
+    <NativeSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      header={
+        <div className="flex items-center space-x-2.5">
+          <div className="w-8 h-8 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+            <PieChart className="w-4 h-4 text-white" />
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-full bg-white/[0.06] hover:bg-white/10 text-white/70 hover:text-white transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div>
+            <span className="text-[11px] text-tr-gray font-normal block">
+              {t.hero.totalValue}: {formatCurrency(total)}
+            </span>
+            <h3 className="text-base font-semibold text-white">{t.allocation.title}</h3>
+          </div>
         </div>
+      }
+    >
 
         {/* Visual Allocation Bar */}
         <div className="py-4 border-b border-white/[0.04]">
@@ -140,7 +131,6 @@ export const AllocationDetailModal: React.FC<AllocationDetailModalProps> = ({
             );
           })}
         </div>
-      </div>
-    </div>
+    </NativeSheet>
   );
 };

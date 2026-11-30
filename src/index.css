@@ -87,7 +87,7 @@ html, body {
 
 @keyframes sheetSlideUp {
   from {
-    transform: translateY(24px);
+    transform: translateY(36px);
     opacity: 0;
   }
   to {
@@ -96,8 +96,21 @@ html, body {
   }
 }
 
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ios-backdrop {
+  animation: backdropFadeIn 0.2s ease-out both;
+}
+
 .ios-sheet {
-  animation: sheetSlideUp 0.24s cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: sheetSlideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1) both;
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
 }
 
@@ -108,7 +121,8 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ios-sheet {
+  .ios-sheet,
+  .ios-backdrop {
     animation: none;
   }
 }

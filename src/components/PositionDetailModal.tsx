@@ -1,7 +1,8 @@
 import React from 'react';
-import { X, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { FreqtradeTrade } from '../types/freqtrade';
 import { useLanguage } from '../i18n/LanguageContext';
+import { NativeSheet } from './NativeSheet';
 
 interface PositionDetailModalProps {
   trade: FreqtradeTrade | null;
@@ -29,43 +30,28 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
   const baseCurrency = trade.base_currency || trade.pair.split('/')[0];
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-md">
-      <div className="absolute inset-0" onClick={onClose} />
-
-      <div className="relative w-full sm:max-w-md bg-[#121316] border-t sm:border border-white/15 rounded-t-[28px] sm:rounded-2xl px-4 pt-2.5 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[88vh] flex flex-col ios-sheet">
-        {/* Native iOS Sheet Grabber */}
-        <div className="sm:hidden flex justify-center pb-2 shrink-0">
-          <div className="w-9 h-1 rounded-full bg-white/20" />
+    <NativeSheet
+      isOpen={!!trade}
+      onClose={onClose}
+      zIndexClass="z-[60]"
+      header={
+        <div>
+          <span className="text-[11px] text-tr-gray font-normal block mb-0.5">
+            {isClosed ? t.positions.tradeDetails : t.positions.positionDetails} #{trade.trade_id}
+          </span>
+          <h3 className="text-base sm:text-lg font-semibold text-white flex items-center space-x-2">
+            <span>{baseCurrency} / {trade.pair.split('/')[1] || 'EUR'}</span>
+            {trade.is_short && (
+              <span className="text-[10px] bg-white/10 text-white/80 px-1.5 py-0.5 rounded font-mono">
+                {t.positions.short}
+              </span>
+            )}
+          </h3>
         </div>
-
-        {/* Header: Pinned Clean Layout */}
-        <div className="flex items-center justify-between pb-2.5 border-b border-white/10 shrink-0">
-          <div>
-            <span className="text-[11px] text-tr-gray font-normal block mb-0.5">
-              {isClosed ? t.positions.tradeDetails : t.positions.positionDetails} #{trade.trade_id}
-            </span>
-            <h3 className="text-base sm:text-lg font-medium text-white flex items-center space-x-2">
-              <span>{baseCurrency} / {trade.pair.split('/')[1] || 'EUR'}</span>
-              {trade.is_short && (
-                <span className="text-[10px] bg-white/10 text-white/80 px-1.5 py-0.5 rounded font-mono">
-                  {t.positions.short}
-                </span>
-              )}
-            </h3>
-          </div>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-full bg-white/[0.06] hover:bg-white/10 text-white/70 hover:text-white transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Scrollable Sheet Body */}
-        <div className="overflow-y-auto no-scrollbar flex-1 min-h-0">
-        {/* Hero PnL Highlight Card - Flat Neobroker Style */}
-        <div className="mt-2.5 p-3 rounded-xl tr-card flex items-center justify-between">
+      }
+    >
+      {/* Hero PnL Highlight Card - Flat Neobroker Style */}
+      <div className="mt-3 p-3.5 rounded-2xl tr-card flex items-center justify-between">
           <div>
             <div className="text-xs text-tr-gray font-normal">
               {isClosed ? t.positions.exitValue : t.hero.totalValue}
@@ -243,8 +229,6 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
             </div>
           </div>
         )}
-        </div>
-      </div>
-    </div>
+    </NativeSheet>
   );
 };
