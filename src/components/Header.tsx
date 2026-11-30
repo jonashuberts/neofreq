@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
     : null;
 
   return (
-    <header className="flex items-center justify-between py-3.5 px-4 sm:px-6 lg:px-8 sticky top-0 z-30 bg-black/90 backdrop-blur-xl border-b border-white/[0.06]">
+    <header className="flex items-center justify-between py-3 px-4 sm:px-6 lg:px-8 sticky top-0 z-30 bg-black lg:bg-black/90 lg:backdrop-blur-xl border-b border-white/[0.06]">
       {/* Left: Brand + Interactive Mode Pill */}
       <div className="flex items-center space-x-2.5">
         <span className="text-base font-semibold tracking-tight text-white">NeoFreq</span>

@@ -124,7 +124,7 @@ const MainDashboard: React.FC = () => {
     : t.common.offlineDesc;
 
   return (
-    <div className="fixed inset-0 lg:static lg:min-h-screen bg-black text-white flex flex-col items-center selection:bg-white selection:text-black overflow-hidden pt-[env(safe-area-inset-top,0px)]">
+    <div className="fixed inset-0 lg:static lg:min-h-screen bg-black text-white flex flex-col items-center selection:bg-white selection:text-black overflow-hidden pt-[calc(env(safe-area-inset-top,0px)+10px)] lg:pt-0">
       {/* Landscape Orientation Notice for mobile smartphones */}
       <LandscapeNotice />
 
