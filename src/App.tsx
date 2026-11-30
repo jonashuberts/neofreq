@@ -445,7 +445,7 @@ const MainDashboard: React.FC = () => {
               <CashAllocation balance={balance} />
 
               {/* Closed Trades History */}
-              <TradeHistory trades={closedTrades} />
+              <TradeHistory trades={closedTrades} onSelectTrade={(trade) => setSelectedTrade(trade)} />
             </div>
           </div>
 
@@ -466,8 +466,6 @@ const MainDashboard: React.FC = () => {
           }}
         />
 
-        <PositionDetailModal trade={selectedTrade} onClose={() => setSelectedTrade(null)} />
-
         <MetricsDetailModal
           isOpen={isMetricsOpen}
           profit={profit}
@@ -484,7 +482,12 @@ const MainDashboard: React.FC = () => {
           isOpen={isHistoryOpen}
           trades={closedTrades}
           onClose={() => setIsHistoryOpen(false)}
+          onSelectTrade={(trade) => {
+            setSelectedTrade(trade);
+          }}
         />
+
+        <PositionDetailModal trade={selectedTrade} onClose={() => setSelectedTrade(null)} />
 
         <SettingsModal
           isOpen={isSettingsOpen}

@@ -36,13 +36,19 @@ export interface Translations {
     emptyDesc: string;
     buyPrice: string;
     currentPrice: string;
+    sellPrice: string;
+    exitValue: string;
     invested: string;
     stopLossProtected: string;
     unrealizedPnL: string;
+    realizedPnL: string;
     positionDetails: string;
+    tradeDetails: string;
     strategy: string;
     exchange: string;
     openedAt: string;
+    closedAt: string;
+    exitReason: string;
     executedOrders: string;
     short: string;
     long: string;
@@ -155,13 +161,19 @@ export const translations: Record<Language, Translations> = {
       emptyDesc: 'Der Bot analysiert aktuell Marktindikatoren.',
       buyPrice: 'Kaufkurs',
       currentPrice: 'Aktueller Kurs',
+      sellPrice: 'Verkaufskurs',
+      exitValue: 'Verkaufswert',
       invested: 'Investiert',
       stopLossProtected: 'Stop-Loss geschützt bei',
       unrealizedPnL: 'Unrealisierter PnL',
+      realizedPnL: 'Realisierter PnL',
       positionDetails: 'Position Details',
+      tradeDetails: 'Trade Details',
       strategy: 'Strategie',
       exchange: 'Börse',
       openedAt: 'Eröffnet am',
+      closedAt: 'Geschlossen am',
+      exitReason: 'Ausstiegsgrund',
       executedOrders: 'Ausgeführte Orders',
       short: 'SHORT',
       long: 'LONG',
@@ -272,13 +284,19 @@ export const translations: Record<Language, Translations> = {
       emptyDesc: 'The bot is currently scanning market indicators.',
       buyPrice: 'Buy Price',
       currentPrice: 'Current Price',
+      sellPrice: 'Sell Price',
+      exitValue: 'Close Value',
       invested: 'Invested',
       stopLossProtected: 'Stop loss protected at',
       unrealizedPnL: 'Unrealized PnL',
+      realizedPnL: 'Realized PnL',
       positionDetails: 'Position Details',
+      tradeDetails: 'Trade Details',
       strategy: 'Strategy',
       exchange: 'Exchange',
       openedAt: 'Opened at',
+      closedAt: 'Closed at',
+      exitReason: 'Exit Reason',
       executedOrders: 'Executed Orders',
       short: 'SHORT',
       long: 'LONG',

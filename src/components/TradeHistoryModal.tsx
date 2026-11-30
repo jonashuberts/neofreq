@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ArrowDownRight, X } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, ChevronRight, X } from 'lucide-react';
 import { FreqtradeTrade } from '../types/freqtrade';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -7,12 +7,14 @@ interface TradeHistoryModalProps {
   isOpen: boolean;
   trades: FreqtradeTrade[];
   onClose: () => void;
+  onSelectTrade?: (trade: FreqtradeTrade) => void;
 }
 
 export const TradeHistoryModal: React.FC<TradeHistoryModalProps> = ({
   isOpen,
   trades,
   onClose,
+  onSelectTrade,
 }) => {
   const { t, formatCurrency, formatPercent, formatDate } = useLanguage();
 
@@ -68,7 +70,10 @@ export const TradeHistoryModal: React.FC<TradeHistoryModalProps> = ({
               return (
                 <div
                   key={trade.trade_id}
-                  className="p-2.5 rounded-xl hover:bg-white/[0.03] flex items-center justify-between transition-colors"
+                  onClick={() => onSelectTrade?.(trade)}
+                  className={`p-2.5 rounded-xl hover:bg-white/[0.03] active:bg-white/[0.06] flex items-center justify-between transition-colors ${
+                    onSelectTrade ? 'cursor-pointer' : ''
+                  }`}
                 >
                   <div className="flex items-center space-x-3 min-w-0 flex-1 pr-2">
                     <div
@@ -98,22 +103,26 @@ export const TradeHistoryModal: React.FC<TradeHistoryModalProps> = ({
                       </div>
                       <div className="text-[11px] text-tr-gray font-mono truncate mt-0.5">
                         {dateStr}
+                        {trade.strategy ? ` · ${trade.strategy}` : ''}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0">
-                    <div
-                      className={`text-xs sm:text-sm font-mono font-medium ${
-                        isWin ? 'text-tr-green' : 'text-tr-red'
-                      }`}
-                    >
-                      {sign}
-                      {formatCurrency(profit)}
+                  <div className="flex items-center space-x-2 shrink-0">
+                    <div className="text-right">
+                      <div
+                        className={`text-xs sm:text-sm font-mono font-medium ${
+                          isWin ? 'text-tr-green' : 'text-tr-red'
+                        }`}
+                      >
+                        {sign}
+                        {formatCurrency(profit)}
+                      </div>
+                      <div className="text-[11px] text-tr-gray font-mono">
+                        {isWin ? '+' : '-'}{formatPercent(Math.abs(profitPct))}
+                      </div>
                     </div>
-                    <div className="text-[11px] text-tr-gray font-mono">
-                      {isWin ? '+' : '-'}{formatPercent(Math.abs(profitPct))}
-                    </div>
+                    {onSelectTrade && <ChevronRight className="w-3.5 h-3.5 text-tr-gray/60 shrink-0" />}
                   </div>
                 </div>
               );

@@ -151,6 +151,7 @@ export const mockClosedTrades: FreqtradeTradesResponse = {
     {
       trade_id: 12,
       pair: "BTC/EUR",
+      strategy: "BreakoutMomentumSpot",
       amount: 0.0015,
       open_rate: 54100.0,
       close_rate: 55600.0,
@@ -170,6 +171,7 @@ export const mockClosedTrades: FreqtradeTradesResponse = {
     {
       trade_id: 11,
       pair: "SOL/EUR",
+      strategy: "TrendRiderPro",
       amount: 0.55,
       open_rate: 128.40,
       close_rate: 134.20,
@@ -189,6 +191,7 @@ export const mockClosedTrades: FreqtradeTradesResponse = {
     {
       trade_id: 10,
       pair: "AVAX/EUR",
+      strategy: "BreakoutMomentumSpot",
       amount: 2.4,
       open_rate: 26.50,
       close_rate: 25.70,

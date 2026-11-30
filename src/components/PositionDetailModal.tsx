@@ -13,18 +13,23 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
 
   if (!trade) return null;
 
-  const isProfit = trade.profit_abs >= 0;
+  const isClosed = !trade.is_open && (trade.close_date != null || trade.close_rate != null);
+  const profitAbs = isClosed ? (trade.close_profit_abs ?? trade.profit_abs ?? 0) : (trade.profit_abs ?? 0);
+  const profitPct = isClosed ? (trade.close_profit_pct ?? trade.profit_pct ?? 0) : (trade.profit_pct ?? 0);
+  const isProfit = profitAbs >= 0;
   const sign = isProfit ? '+' : '';
-  const currentRate = trade.current_rate ?? trade.open_rate;
+  const effectiveRate = isClosed
+    ? (trade.close_rate ?? trade.open_rate)
+    : (trade.current_rate ?? trade.open_rate);
 
-  const fmtProfitAbs = `${sign}${formatCurrency(trade.profit_abs)}`;
-  const fmtProfitPct = `${sign}${formatPercent(trade.profit_pct)}`;
-  const positionValue = formatCurrency(trade.amount * currentRate);
+  const fmtProfitAbs = `${sign}${formatCurrency(profitAbs)}`;
+  const fmtProfitPct = `${sign}${formatPercent(profitPct)}`;
+  const positionValue = formatCurrency(trade.amount * effectiveRate);
 
   const baseCurrency = trade.base_currency || trade.pair.split('/')[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
       <div className="relative w-full max-w-md bg-[#121316] border border-white/15 rounded-2xl p-3.5 sm:p-4.5 shadow-2xl shadow-black/80 z-10 max-h-[calc(100%-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-24px)] overflow-y-auto no-scrollbar my-auto">
@@ -32,7 +37,7 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
         <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
           <div>
             <span className="text-[11px] text-tr-gray font-normal block mb-0.5">
-              {t.positions.positionDetails} #{trade.trade_id}
+              {isClosed ? t.positions.tradeDetails : t.positions.positionDetails} #{trade.trade_id}
             </span>
             <h3 className="text-base sm:text-lg font-medium text-white flex items-center space-x-2">
               <span>{baseCurrency} / {trade.pair.split('/')[1] || 'EUR'}</span>
@@ -55,7 +60,9 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
         {/* Hero PnL Highlight Card - Flat Neobroker Style */}
         <div className="mt-2.5 p-3 sm:p-3.5 rounded-xl tr-card flex items-center justify-between">
           <div>
-            <div className="text-xs text-tr-gray font-normal">{t.hero.totalValue}</div>
+            <div className="text-xs text-tr-gray font-normal">
+              {isClosed ? t.positions.exitValue : t.hero.totalValue}
+            </div>
             <div className="text-xl sm:text-2xl font-bold font-mono text-white mt-0.5 tracking-tight">{positionValue}</div>
             <div className="text-xs text-tr-gray font-mono mt-0.5">
               {trade.amount} {baseCurrency}
@@ -63,7 +70,9 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
           </div>
 
           <div className="text-right">
-            <div className="text-xs text-tr-gray font-normal">{t.positions.unrealizedPnL}</div>
+            <div className="text-xs text-tr-gray font-normal">
+              {isClosed ? t.positions.realizedPnL : t.positions.unrealizedPnL}
+            </div>
             <div className={`text-lg sm:text-xl font-bold font-mono mt-0.5 tracking-tight ${isProfit ? 'text-tr-green' : 'text-tr-red'}`}>
               {fmtProfitAbs}
             </div>
@@ -91,11 +100,13 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
             </span>
           </div>
 
-          {/* Current Price */}
+          {/* Current / Sell Price */}
           <div className="tr-card p-2.5 sm:p-3 rounded-xl">
-            <span className="text-xs text-tr-gray font-normal block">{t.positions.currentPrice}</span>
+            <span className="text-xs text-tr-gray font-normal block">
+              {isClosed ? t.positions.sellPrice : t.positions.currentPrice}
+            </span>
             <span className="text-sm sm:text-base font-bold font-mono text-white tracking-tight mt-0.5 block">
-              {formatCurrency(currentRate)}
+              {formatCurrency(effectiveRate)}
             </span>
           </div>
 
@@ -114,24 +125,33 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
             </div>
           </div>
 
-          {/* Stop-Loss */}
-          <div className="tr-card p-2.5 sm:p-3 rounded-xl flex flex-col justify-between">
-            <span className="text-xs text-tr-gray font-normal block">Stop-Loss</span>
-            {trade.stop_loss_abs ? (
-              <div className="mt-0.5">
-                <span className="text-sm sm:text-base font-bold font-mono text-white tracking-tight whitespace-nowrap block">
-                  {formatCurrency(trade.stop_loss_abs)}
-                </span>
-                {currentRate > 0 && (
-                  <span className="text-[10px] text-tr-red font-mono font-medium block mt-0.5 whitespace-nowrap">
-                    -{formatPercent(((currentRate - trade.stop_loss_abs) / currentRate) * 100)}
+          {/* Stop-Loss (open) or Exit Reason (closed) */}
+          {isClosed ? (
+            <div className="tr-card p-2.5 sm:p-3 rounded-xl flex flex-col justify-between">
+              <span className="text-xs text-tr-gray font-normal block">{t.positions.exitReason}</span>
+              <span className="text-xs sm:text-sm font-bold font-mono text-white tracking-tight mt-1 uppercase break-words">
+                {trade.exit_reason ? trade.exit_reason.replaceAll('_', ' ') : '—'}
+              </span>
+            </div>
+          ) : (
+            <div className="tr-card p-2.5 sm:p-3 rounded-xl flex flex-col justify-between">
+              <span className="text-xs text-tr-gray font-normal block">Stop-Loss</span>
+              {trade.stop_loss_abs ? (
+                <div className="mt-0.5">
+                  <span className="text-sm sm:text-base font-bold font-mono text-white tracking-tight whitespace-nowrap block">
+                    {formatCurrency(trade.stop_loss_abs)}
                   </span>
-                )}
-              </div>
-            ) : (
-              <span className="text-sm sm:text-base font-mono text-tr-gray mt-0.5 block">—</span>
-            )}
-          </div>
+                  {effectiveRate > 0 && (
+                    <span className="text-[10px] text-tr-red font-mono font-medium block mt-0.5 whitespace-nowrap">
+                      -{formatPercent(((effectiveRate - trade.stop_loss_abs) / effectiveRate) * 100)}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <span className="text-sm sm:text-base font-mono text-tr-gray mt-0.5 block">—</span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Strategy & Bot Execution Group Card */}
@@ -175,10 +195,17 @@ export const PositionDetailModal: React.FC<PositionDetailModalProps> = ({ trade,
             </div>
           )}
 
-          <div className="flex items-center justify-between py-1">
+          <div className={`flex items-center justify-between py-1 ${isClosed && trade.close_date ? 'border-b border-white/[0.04]' : ''}`}>
             <span className="text-tr-gray font-normal">{t.positions.openedAt}</span>
             <span className="font-mono text-white/80">{formatDate(trade.open_date)}</span>
           </div>
+
+          {isClosed && trade.close_date && (
+            <div className="flex items-center justify-between py-1">
+              <span className="text-tr-gray font-normal">{t.positions.closedAt}</span>
+              <span className="font-mono text-white/80">{formatDate(trade.close_date)}</span>
+            </div>
+          )}
         </div>
 
         {/* Executed Orders */}
