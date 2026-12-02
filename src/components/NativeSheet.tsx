@@ -159,10 +159,10 @@ export const NativeSheet: React.FC<NativeSheetProps> = ({
         className="absolute inset-0 bg-black/75 backdrop-blur-md ios-backdrop"
       />
 
-      {/* Native iOS Bottom Sheet (mobile) / Centered Dialog (desktop) */}
+      {/* Native iOS Full-Height OLED Sheet (mobile) / Centered Dialog (desktop) */}
       <div
         ref={sheetRef}
-        className="relative w-full sm:max-w-md bg-[#0E0F12] border-t sm:border border-white/[0.12] rounded-t-[28px] sm:rounded-2xl px-4 pt-2 sm:p-5 shadow-2xl shadow-black/90 z-10 max-h-[calc(100dvh-env(safe-area-inset-top,0px)-16px)] sm:max-h-[88vh] flex flex-col ios-sheet will-change-transform"
+        className="relative w-full sm:max-w-md bg-black sm:bg-[#0E0F12] border-t sm:border border-white/[0.12] rounded-t-[28px] sm:rounded-2xl px-4 pt-2 sm:p-5 shadow-2xl shadow-black/90 z-10 h-[calc(100dvh-env(safe-area-inset-top,0px)-8px)] sm:h-auto sm:max-h-[88vh] flex flex-col ios-sheet will-change-transform"
       >
         {/* Interactive Drag Handle + Pinned Header */}
         <div

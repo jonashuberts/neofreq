@@ -1,6 +1,6 @@
 {
   "name": "neofreq",
-  "version": "1.2.35",
+  "version": "1.2.36",
   "description": "Minimalist open-source web dashboard and PWA for Freqtrade crypto trading bots",
   "type": "module",
   "scripts": {
